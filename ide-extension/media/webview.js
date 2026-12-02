@@ -161,7 +161,10 @@
             </div>
           </div>
           <div class="header-actions">
-            <button id="btn-metric-mode">${settings.metricMode === 'all' ? 'All tokens' : 'Excl. cache'}</button>
+            <div class="scope-pills" title="Switch between total tokens (including prompt cache reads) vs uncached input + output only">
+              <button type="button" class="${settings.metricMode === 'all' ? 'active' : ''}" data-metric-mode="all">All</button>
+              <button type="button" class="${settings.metricMode === 'fresh' ? 'active' : ''}" data-metric-mode="fresh">Excl. cache</button>
+            </div>
             <button id="btn-refresh">Refresh</button>
             <button id="btn-settings" class="${state.settingsOpen ? 'active-toggle' : ''}">Budgets</button>
             ${mode !== 'editor' ? '<button id="btn-popout" title="Open in an IDE Editor Tab">⤢ Editor Tab</button>' : ''}
@@ -421,11 +424,15 @@
       state.settingsOpen = false;
       render();
     });
-    document.getElementById('btn-metric-mode')?.addEventListener('click', () => {
-      const cur = state.data?.settings?.metricMode || 'all';
-      vscode.postMessage({
-        type: 'saveSettings',
-        settings: { metricMode: cur === 'all' ? 'fresh' : 'all' },
+    document.querySelectorAll('[data-metric-mode]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const nextMode = btn.dataset.metricMode;
+        const cur = state.data?.settings?.metricMode || 'all';
+        if (!nextMode || nextMode === cur) return;
+        vscode.postMessage({
+          type: 'saveSettings',
+          settings: { metricMode: nextMode },
+        });
       });
     });
     document.getElementById('btn-save-settings')?.addEventListener('click', () => {
@@ -556,5 +563,9 @@
   });
 
   render();
-  vscode.postMessage({ type: 'ready' });
+  vscode.postMessage({
+    type: 'ready',
+    viewportHeight: window.innerHeight,
+    screenHeight: window.screen?.availHeight || 0,
+  });
 })();

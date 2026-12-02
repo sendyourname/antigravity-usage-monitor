@@ -91,6 +91,7 @@ class UsageMonitorController {
     this.panelWebview = null;
     this.editorPanel = null;
     this.lastSelection = { conversationId: '', repoPath: '' };
+    this.pendingMaximizeOnLaunch = false;
     this.timer = null;
     this.refreshing = false;
 
@@ -155,6 +156,19 @@ class UsageMonitorController {
     if (msg.type === 'ready' || msg.type === 'refresh') {
       if (typeof msg.conversationId === 'string') this.lastSelection.conversationId = msg.conversationId;
       if (typeof msg.repoPath === 'string') this.lastSelection.repoPath = msg.repoPath;
+
+      if (msg.type === 'ready' && webview === this.panelWebview && this.pendingMaximizeOnLaunch) {
+        this.pendingMaximizeOnLaunch = false;
+        const vh = Number(msg.viewportHeight) || 0;
+        const sh = Number(msg.screenHeight) || 0;
+        // Only toggle maximize if the panel is not already restored in a maximized state.
+        if (!sh || vh < sh * 0.55) {
+          setTimeout(() => {
+            vscode.commands.executeCommand('workbench.action.toggleMaximizedPanel');
+          }, 150);
+        }
+      }
+
       await this.refreshAll();
       return;
     }
@@ -357,6 +371,25 @@ function activate(context) {
 
   controller.refreshAll();
   controller.startPolling();
+
+  const launchBehavior = vscode.workspace
+    .getConfiguration('antigravityUsageMonitor')
+    .get('launchBehavior', 'maximizePanel');
+
+  if (launchBehavior === 'maximizePanel') {
+    controller.pendingMaximizeOnLaunch = true;
+    setTimeout(() => {
+      vscode.commands.executeCommand('antigravityUsageMonitor.panelView.focus');
+    }, 300);
+  } else if (launchBehavior === 'focusPanel') {
+    setTimeout(() => {
+      vscode.commands.executeCommand('antigravityUsageMonitor.panelView.focus');
+    }, 300);
+  } else if (launchBehavior === 'openEditorTab') {
+    setTimeout(() => {
+      controller.openEditorTab();
+    }, 300);
+  }
 }
 
 function deactivate() {}

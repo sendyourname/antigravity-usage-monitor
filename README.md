@@ -43,12 +43,12 @@ python3 scripts/build-vsix.py
 
 # Install into Antigravity IDE (macOS path)
 "/Applications/Antigravity IDE.app/Contents/Resources/app/bin/antigravity-ide" \
-  --install-extension antigravity-usage-monitor-1.0.0.vsix --force
+  --install-extension antigravity-usage-monitor-1.1.0.vsix --force
 ```
 
 Then in Antigravity IDE, run **`Cmd + Shift + P` → `Developer: Reload Window`**.
 
-- Open the **Usage Monitor** tab in the bottom panel (or drag it to any sidebar).
+- By default, **Usage Monitor** focuses and maximizes the bottom panel on launch — configurable via **`Settings → Antigravity Usage Monitor: Launch Behavior`** (`maximizePanel`, `focusPanel`, `openEditorTab`, or `none`).
 - Click the **status bar pill** in the bottom right to focus it anytime.
 - Click **`⤢ Editor Tab`** (or run `Antigravity Usage Monitor: Open in Editor Tab`) to open it as a split editor tab.
 

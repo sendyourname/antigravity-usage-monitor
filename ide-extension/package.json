@@ -2,7 +2,7 @@
   "name": "antigravity-usage-monitor",
   "displayName": "Antigravity Usage & Diff Monitor",
   "description": "Live Antigravity token usage dashboard (context window, 5h session & 7d weekly progress bars), active model & effort badges, status bar indicator, and interactive git diffs.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "publisher": "sendyourname",
   "repository": {
     "type": "git",
@@ -51,6 +51,28 @@
         "command": "antigravityUsageMonitor.refresh",
         "title": "Antigravity Usage Monitor: Refresh Now"
       }
-    ]
+    ],
+    "configuration": {
+      "title": "Antigravity Usage Monitor",
+      "properties": {
+        "antigravityUsageMonitor.launchBehavior": {
+          "type": "string",
+          "enum": [
+            "maximizePanel",
+            "focusPanel",
+            "openEditorTab",
+            "none"
+          ],
+          "enumDescriptions": [
+            "Focus the Usage Monitor bottom panel and maximize it on IDE launch.",
+            "Focus the Usage Monitor bottom panel without changing its height.",
+            "Open the Usage Monitor as a full Editor Tab on IDE launch.",
+            "Do not change layout on launch (let the IDE restore its last layout)."
+          ],
+          "default": "maximizePanel",
+          "description": "Controls how the Usage & Diff Monitor opens when Antigravity IDE launches."
+        }
+      }
+    }
   }
 }
