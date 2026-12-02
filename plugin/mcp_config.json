@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "usage-monitor": {
+      "command": "bash",
+      "args": [
+        "${PLUGIN_ROOT}/bin/usage-monitor-server",
+        "--data_dir=${PLUGIN_DATA}"
+      ]
+    }
+  }
+}

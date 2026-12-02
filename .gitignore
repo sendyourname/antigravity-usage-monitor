@@ -1,0 +1,5 @@
+node_modules/
+plugin/ui/dist/
+*.vsix
+.DS_Store
+*.log

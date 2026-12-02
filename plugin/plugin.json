@@ -1,0 +1,14 @@
+{
+  "name": "usage-monitor",
+  "displayName": "Usage & Diff Monitor",
+  "description": "Live Antigravity token usage dashboard with context window, 5-hour session and weekly progress bars, active model and effort badges, and interactive workspace git diffs.",
+  "version": "1.0.0",
+  "author": "sendyourname",
+  "repository": "https://github.com/sendyourname/antigravity-usage-monitor",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Open my Usage & Diff Monitor dashboard",
+    "Show my current session and weekly token usage",
+    "Check my active workspace git diffs and token usage"
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "name": "antigravity-usage-monitor",
+  "displayName": "Antigravity Usage & Diff Monitor",
+  "description": "Live Antigravity token usage dashboard (context window, 5h session & 7d weekly progress bars), active model & effort badges, status bar indicator, and interactive git diffs.",
+  "version": "1.0.0",
+  "publisher": "sendyourname",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sendyourname/antigravity-usage-monitor.git"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "SCM Providers"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "panel": [
+        {
+          "id": "antigravity-usage-monitor-panel",
+          "title": "Usage Monitor",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "antigravity-usage-monitor-panel": [
+        {
+          "type": "webview",
+          "id": "antigravityUsageMonitor.panelView",
+          "name": "Usage & Diffs"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "antigravityUsageMonitor.focusPanel",
+        "title": "Antigravity Usage Monitor: Focus Panel"
+      },
+      {
+        "command": "antigravityUsageMonitor.openEditorTab",
+        "title": "Antigravity Usage Monitor: Open in Editor Tab"
+      },
+      {
+        "command": "antigravityUsageMonitor.refresh",
+        "title": "Antigravity Usage Monitor: Refresh Now"
+      }
+    ]
+  }
+}
